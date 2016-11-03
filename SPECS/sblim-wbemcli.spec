@@ -1,6 +1,6 @@
 Name:           sblim-wbemcli
 Version:        1.6.2
-Release:        9%{?dist}
+Release:        10%{?dist}
 Summary:        SBLIM WBEM Command Line Interface
 
 Group:          Applications/System
@@ -10,6 +10,7 @@ Source0:        http://downloads.sourceforge.net/sblim/%{name}-%{version}.tar.bz
 Patch0:         sblim-wbemcli-1.5.1-gcc43.patch
 Patch1:         sblim-wbemcli-1.6.2-gcc47.patch
 Patch2:         sblim-wbemcli-1.6.2-https-segfaults.patch
+Patch3:         sblim-wbemcli-1.6.2-ssl-proto-option.patch
 
 BuildRequires:  curl-devel >= 7.9.3
 BuildRequires:  binutils-devel >= 2.17.50.0.3-4
@@ -25,6 +26,7 @@ scripts.
 %patch0 -p1 -b .gcc43
 %patch1 -p1 -b .gcc47
 %patch2 -p1 -b .https-segfaults
+%patch3 -p1 -b .ssl-proto-option
 
 %build
 %configure CACERT=/etc/Pegasus/client.pem
@@ -40,6 +42,11 @@ mkdir -p $RPM_BUILD_ROOT/%{_datadir}/%{name}
 %{_datadir}/%{name}
 
 %changelog
+* Mon Mar 07 2016 Vitezslav Crhonek <vcrhonek@redhat.com> - 1.6.2-10
+- Backport (slightly modified) configurable SSL version feature from upstream,
+  update man page accordingly
+  Resolves: #1239115
+
 * Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 1.6.2-9
 - Mass rebuild 2014-01-24
 
